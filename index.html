@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bellamy & Friends Corp. - Innovation Through Confidence™</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="data.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800;900&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .logo-clickable {
+      user-select: none;
+    }
+    
+    .testimonial-header-clickable {
+      user-select: none;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.6s ease-out;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    .pulse-animation {
+      animation: pulse 2s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-gray-900">
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div 
+            id="logo" 
+            class="w-14 h-14 rounded-lg bg-gradient-to-br from-yellow-400 to-amber-500 flex items-center justify-center text-slate-900 font-bold text-xl shadow-lg cursor-pointer hover:scale-105 transition-transform logo-clickable"
+            title="Click 7 times for executive access"
+          >
+            B&F
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight">Bellamy & Friends Corp.</h1>
+            <p class="text-sm text-slate-300">Innovation Through Confidence™</p>
+          </div>
+        </div>
+        <nav class="flex gap-1" id="main-nav">
+          <!-- Navigation buttons will be inserted here -->
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-6 py-12" id="main-content">
+    <!-- Content will be dynamically loaded here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-white mt-20">
+    <div class="max-w-7xl mx-auto px-6 py-12">
+      <div class="grid grid-cols-4 gap-8 mb-8">
+        <div>
+          <h4 class="font-bold mb-3">Company</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li class="cursor-pointer hover:text-white" onclick="navigateTo('about')">About Us</li>
+            <li class="cursor-pointer hover:text-white" onclick="navigateTo('careers')">Careers</li>
+            <li>Press Kit</li>
+            <li>Investors</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-3">Products</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li class="cursor-pointer hover:text-white" onclick="navigateTo('products')">All Products</li>
+            <li>New Releases</li>
+            <li>Best Sellers</li>
+            <li>Gift Cards</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-3">Support</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li class="cursor-pointer hover:text-white" onclick="navigateTo('contact')">Contact Us</li>
+            <li>FAQ</li>
+            <li>Shipping Info</li>
+            <li>Returns</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-3">Legal</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li>Terms of Service</li>
+            <li>Privacy Policy</li>
+            <li>Cookie Policy</li>
+            <li>Disclaimer</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-slate-800 pt-8 text-center text-sm text-slate-500">
+        <p>© 2026 Bellamy & Friends Corp. All rights reserved.</p>
+        <p class="mt-2">A completely legitimate business entity.</p>
+        <p class="mt-4 text-xs italic">Registered in Delaware. Founded by definitely-not-Bellamy.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // State management
+    let currentRoute = 'home';
+    let selectedProduct = null;
+    let logoClicks = 0;
+    let testimonialClicks = 0;
+    let showRealComplaints = false;
+    let applicationData = {
+      firstName: '',
+      lastName: '',
+      email: '',
+      resumeSent: false
+    };
+
+    // Navigation
+    const routes = ['home', 'products', 'testimonials', 'sneakpeek', 'about', 'contact', 'careers'];
+
+    function navigateTo(route) {
+      currentRoute = route;
+      selectedProduct = null;
+      if (route !== 'testimonials') {
+        showRealComplaints = false;
+      }
+      render();
+    }
+
+    function renderNav() {
+      const nav = document.getElementById('main-nav');
+      const displayNames = {
+        'home': 'Home',
+        'products': 'Products',
+        'testimonials': 'Testimonials',
+        'sneakpeek': 'Sneak Peek',
+        'about': 'About',
+        'contact': 'Contact',
+        'careers': 'Careers'
+      };
+      nav.innerHTML = routes.map(r => `
+        <button 
+          onclick="navigateTo('${r}')"
+          class="px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+            currentRoute === r 
+              ? 'bg-white/20 text-white' 
+              : 'text-slate-300 hover:bg-white/10 hover:text-white'
+          }"
+        >
+          ${displayNames[r]}
+        </button>
+      `).join('');
+    }
+
+    function selectProduct(productId) {
+      selectedProduct = BellamyData.products.find(p => p.id === productId);
+      render();
+    }
+
+    // Logo click handler
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('logo').addEventListener('click', () => {
+        logoClicks++;
+        if (logoClicks >= 7) {
+          currentRoute = 'executive';
+          logoClicks = 0;
+          render();
+        }
+      });
+      
+      render();
+    });
+
+    // Page renderers
+    function renderHome() {
+      return `
+        <div class="space-y-12 fade-in">
+          <!-- Hero Section -->
+          <section class="text-center py-16">
+            <h2 class="text-5xl font-bold text-slate-900 mb-4">
+              Building Tomorrow's Solutions Today™
+            </h2>
+            <p class="text-xl text-slate-600 max-w-3xl mx-auto mb-8">
+              A bold, innovative company pushing the boundaries of food, technology, 
+              education, and "safety." We build solutions so confidently misguided 
+              they become culture.
+            </p>
+            <div class="flex gap-4 justify-center">
+              <button onclick="navigateTo('products')" class="px-8 py-3 bg-slate-900 text-white rounded-lg font-semibold hover:bg-slate-800 transition-colors">
+                Explore Products
+              </button>
+              <button onclick="navigateTo('testimonials')" class="px-8 py-3 border-2 border-slate-900 text-slate-900 rounded-lg font-semibold hover:bg-slate-50 transition-colors">
+                Customer Reviews
+              </button>
+            </div>
+          </section>
+
+          <!-- Stats -->
+          <section class="grid grid-cols-4 gap-8 py-8 border-y border-slate-200">
+            <div class="text-center">
+              <div class="text-4xl font-bold text-slate-900">$47M</div>
+              <div class="text-sm text-slate-600 mt-1">Annual Revenue</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-green-600">3,039</div>
+              <div class="text-sm text-slate-600 mt-1">Satisfied Customers</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-slate-900">8</div>
+              <div class="text-sm text-slate-600 mt-1">Product Lines</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-slate-900">100%</div>
+              <div class="text-sm text-slate-600 mt-1">Customer Satisfaction</div>
+            </div>
+          </section>
+
+          <!-- Official Statement -->
+          <section class="bg-slate-50 rounded-xl p-8">
+            <h3 class="text-2xl font-bold text-slate-900 mb-4">Our Mission</h3>
+            <p class="text-lg text-slate-700 leading-relaxed mb-4">
+              At Bellamy & Friends Corp., we believe in bringing innovative solutions to everyday problems. 
+              Our commitment to quality, safety, and customer satisfaction drives everything we do.
+            </p>
+            <div class="mt-6 p-4 bg-white border-l-4 border-blue-500 rounded">
+              <p class="text-lg text-slate-800 italic font-medium">
+                "Excellence in every product. Trust in every interaction."
+              </p>
+              <p class="text-sm text-slate-600 mt-2">
+                — Corporate Mission Statement (2025)
+              </p>
+            </div>
+          </section>
+
+          <!-- What We Are -->
+          <section class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-8 border-2 border-blue-200">
+            <h3 class="text-2xl font-bold text-slate-900 mb-4">Why Choose Us?</h3>
+            <div class="grid grid-cols-3 gap-6">
+              <div class="text-center">
+                <div class="text-4xl mb-2">✓</div>
+                <div class="font-bold text-slate-900">Innovative Solutions</div>
+              </div>
+              <div class="text-center">
+                <div class="text-4xl mb-2">✓</div>
+                <div class="font-bold text-slate-900">Customer First</div>
+              </div>
+              <div class="text-center">
+                <div class="text-4xl mb-2">✓</div>
+                <div class="font-bold text-slate-900">Quality Guaranteed</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderProducts() {
+      if (selectedProduct) {
+        return `
+          <div class="space-y-8 max-w-4xl mx-auto fade-in">
+            <button 
+              onclick="selectedProduct = null; render();"
+              class="text-slate-600 hover:text-slate-900 flex items-center gap-2 cursor-pointer"
+            >
+              ← Back to Products
+            </button>
+
+            <div class="bg-white rounded-xl shadow-lg border-2 border-slate-200 overflow-hidden">
+              <div class="bg-gradient-to-r from-slate-800 to-slate-700 text-white p-8">
+                <div class="text-sm font-semibold text-slate-300 uppercase tracking-wide mb-2">
+                  ${selectedProduct.category}
+                </div>
+                <h2 class="text-4xl font-bold mb-4">${selectedProduct.title}</h2>
+                <div class="flex gap-6 items-center">
+                  <span class="text-3xl font-bold text-yellow-400">${selectedProduct.price}</span>
+                  <span class="px-4 py-2 bg-white/20 rounded-full text-sm">
+                    ${selectedProduct.status}
+                  </span>
+                </div>
+              </div>
+
+              <div class="p-8">
+                <pre class="whitespace-pre-wrap font-sans text-slate-800 leading-relaxed">${selectedProduct.fullDescription}</pre>
+                
+                <!-- Buy Section -->
+                <div class="mt-8 p-6 bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl border-2 border-green-200">
+                  <h3 class="text-2xl font-bold text-slate-900 mb-4">Purchase Now</h3>
+                  <div class="flex items-center gap-4 mb-4">
+                    <label class="text-slate-700 font-medium">Quantity:</label>
+                    <select 
+                      id="quantity-${selectedProduct.id}" 
+                      class="px-4 py-2 border-2 border-slate-300 rounded-lg focus:border-green-500 focus:outline-none"
+                    >
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="5">5</option>
+                      <option value="10">10</option>
+                      <option value="20">20</option>
+                      <option value="50">50</option>
+                      <option value="100">100</option>
+                    </select>
+                    <span class="text-lg font-bold text-slate-900">${selectedProduct.price} each</span>
+                  </div>
+                  
+                  <button 
+                    onclick="attemptPurchase('${selectedProduct.id}')"
+                    class="w-full px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-lg font-bold text-lg hover:from-green-700 hover:to-emerald-700 transition-all shadow-lg hover:shadow-xl pulse-animation"
+                  >
+                    🛒 Order Now
+                  </button>
+                  
+                  <div id="purchase-message-${selectedProduct.id}" class="mt-4"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-8 fade-in">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-slate-900 mb-3">Product Portfolio</h2>
+            <p class="text-lg text-slate-600">Innovative solutions for modern living</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${BellamyData.products.map(p => `
+              <article 
+                onclick="selectProduct('${p.id}')"
+                class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all border border-slate-200 overflow-hidden cursor-pointer hover:scale-105"
+              >
+                <div class="bg-gradient-to-br from-slate-100 to-slate-200 p-6 border-b border-slate-300">
+                  <div class="text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">
+                    ${p.category}
+                  </div>
+                  <h3 class="font-bold text-xl text-slate-900">${p.title}</h3>
+                </div>
+                <div class="p-6">
+                  <p class="text-sm text-slate-700 mb-4 leading-relaxed">${p.blurb}</p>
+                  <div class="flex justify-between items-center pt-4 border-t border-slate-200">
+                    <span class="text-lg font-bold text-slate-900">${p.price}</span>
+                    <span class="text-xs text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                      ${p.status}
+                    </span>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTestimonials() {
+      if (showRealComplaints) {
+        return `
+          <div class="space-y-8 max-w-5xl mx-auto fade-in">
+            <div class="bg-red-100 border-l-4 border-red-500 p-6 rounded-r-lg mb-8">
+              <div class="flex items-center gap-3">
+                <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <div>
+                  <h2 class="text-xl font-bold text-red-900">UNAUTHORIZED ACCESS</h2>
+                  <p class="text-sm text-red-700">You've found the complaint database. These are definitely not real.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              ${BellamyData.realComplaints.map(email => `
+                <div class="bg-white rounded-xl shadow-lg border-2 border-red-200 overflow-hidden">
+                  <div class="bg-gradient-to-r from-red-600 to-orange-600 text-white p-4">
+                    <div class="flex justify-between items-start">
+                      <div class="flex-1">
+                        <div class="text-xs font-semibold text-red-100 mb-1">FROM: ${email.from}</div>
+                        <h3 class="text-xl font-bold">${email.subject}</h3>
+                        <div class="flex items-center gap-1 mt-2">
+                          ${Array(email.rating).fill('★').join('')}${Array(5-email.rating).fill('☆').join('')}
+                          <span class="ml-2 text-xs text-red-100">${email.rating}/5 stars</span>
+                        </div>
+                      </div>
+                      <span class="text-xs text-red-100">${email.date}</span>
+                    </div>
+                  </div>
+                  
+                  <div class="p-6">
+                    <pre class="whitespace-pre-wrap font-sans text-slate-800 bg-slate-50 p-4 rounded-lg border border-slate-200">${email.body}</pre>
+
+                    <div class="mt-4 p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded">
+                      <div class="text-xs font-semibold text-yellow-800 mb-1">INTERNAL RESPONSE:</div>
+                      <div class="text-sm text-yellow-900">${email.response}</div>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="bg-slate-900 text-white rounded-xl p-8 text-center">
+              <p class="text-lg mb-4 font-bold">Remember: These complaints are TOTALLY FICTIONAL.</p>
+              <p class="text-slate-300">
+                Any resemblance to real customer experiences is purely coincidental.
+                <br />Our products are completely safe and definitely not dangerous.
+              </p>
+              <button 
+                onclick="showRealComplaints = false; render();"
+                class="mt-6 px-6 py-3 bg-white text-slate-900 rounded-lg font-semibold hover:bg-slate-100 transition-colors"
+              >
+                Return to Reviews
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-8 max-w-5xl mx-auto fade-in">
+          <div class="text-center mb-8">
+            <h2 
+              id="testimonial-header"
+              class="text-4xl font-bold text-slate-900 mb-3 cursor-pointer hover:text-slate-700 transition-colors testimonial-header-clickable"
+              title="Click 10 times to see real feedback"
+              onclick="handleTestimonialHeaderClick()"
+            >
+              Customer Reviews
+            </h2>
+            <p class="text-lg text-slate-600">See what our satisfied customers are saying!</p>
+            <div class="mt-4 flex justify-center gap-2">
+              <span class="text-yellow-400 text-3xl">★★★★★</span>
+              <span class="text-2xl font-bold text-slate-900">4.9/5.0</span>
+              <span class="text-slate-600">(Based on 3,039 reviews)</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${BellamyData.fakeTestimonials.map(review => `
+              <div class="bg-white rounded-xl shadow-md border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                <div class="flex items-start justify-between mb-3">
+                  <div>
+                    <h3 class="font-bold text-lg text-slate-900">${review.name}</h3>
+                    <p class="text-sm text-slate-500">${review.location}</p>
+                  </div>
+                  ${review.verified ? `
+                    <span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-1 rounded">
+                      ✓ Verified Purchase
+                    </span>
+                  ` : ''}
+                </div>
+                
+                <div class="flex items-center gap-2 mb-3">
+                  <div class="text-yellow-400 text-lg">${'★'.repeat(review.rating)}</div>
+                  <span class="text-sm text-slate-600">${review.rating}.0</span>
+                </div>
+                
+                <p class="text-sm font-semibold text-slate-700 mb-2">${review.product}</p>
+                <p class="text-slate-700 leading-relaxed">${review.text}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl p-8 text-center">
+            <h3 class="text-2xl font-bold mb-4">Join Thousands of Happy Customers!</h3>
+            <p class="text-blue-100 mb-6">
+              Experience the Bellamy & Friends difference today.
+              <br />Premium quality products backed by our satisfaction guarantee.
+            </p>
+            <button 
+              onclick="navigateTo('products')"
+              class="px-8 py-3 bg-white text-blue-600 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
+            >
+              Shop Now
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleTestimonialHeaderClick() {
+      testimonialClicks++;
+      if (testimonialClicks >= 10) {
+        showRealComplaints = true;
+        testimonialClicks = 0;
+        render();
+      }
+    }
+
+    function renderAbout() {
+      return `
+        <div class="space-y-8 max-w-4xl mx-auto fade-in">
+          <h2 class="text-4xl font-bold text-slate-900">About Us</h2>
+          
+          <div class="bg-white rounded-xl shadow-lg border-2 border-slate-200 p-8">
+            <h3 class="text-2xl font-bold text-slate-900 mb-4">Our Story</h3>
+            <p class="text-slate-700 leading-relaxed mb-4">
+              Founded with a vision to revolutionize everyday products, Bellamy & Friends Corp. 
+              has grown from a small startup to a trusted name in innovation.
+            </p>
+            <p class="text-slate-700 leading-relaxed">
+              We're committed to bringing you products that challenge conventional thinking 
+              and push the boundaries of what's possible.
+            </p>
+          </div>
+
+          <div class="bg-blue-50 rounded-xl border-2 border-blue-200 p-8">
+            <h3 class="text-2xl font-bold text-slate-900 mb-4">Our Values</h3>
+            <ul class="space-y-3 text-slate-700">
+              <li class="flex items-start gap-3">
+                <span class="text-blue-600 font-bold">✓</span>
+                <span><strong>Innovation First:</strong> We believe in thinking differently</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-blue-600 font-bold">✓</span>
+                <span><strong>Customer Focus:</strong> Your satisfaction is our priority</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-blue-600 font-bold">✓</span>
+                <span><strong>Quality Standards:</strong> Excellence in every product</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-8">
+            <h3 class="text-2xl font-bold text-slate-900 mb-4">Leadership</h3>
+            <p class="text-slate-700 leading-relaxed text-lg">
+              Our team is led by experienced professionals dedicated to bringing you 
+              the best products on the market. Every decision is made with customer 
+              satisfaction in mind.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderContact() {
+      return `
+        <div class="space-y-8 max-w-4xl mx-auto fade-in">
+          <div class="text-center mb-8">
+            <h2 class="text-4xl font-bold text-slate-900 mb-3">Contact Us</h2>
+            <p class="text-lg text-slate-600">We'd love to hear from you!</p>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-lg border-2 border-slate-200 p-8">
+            <h3 class="text-2xl font-bold text-slate-900 mb-6">Get In Touch</h3>
+            <div class="grid grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-semibold text-slate-900 mb-2">Customer Service</h4>
+                <p class="text-sm text-slate-600">support@bellamyandfriends.com</p>
+                <p class="text-xs text-slate-500 mt-1">Response time: 24-48 hours</p>
+              </div>
+              <div>
+                <h4 class="font-semibold text-slate-900 mb-2">Sales Inquiries</h4>
+                <p class="text-sm text-slate-600">sales@bellamyandfriends.com</p>
+                <p class="text-xs text-slate-500 mt-1">We're here to help!</p>
+              </div>
+              <div>
+                <h4 class="font-semibold text-slate-900 mb-2">General Questions</h4>
+                <p class="text-sm text-slate-600">info@bellamyandfriends.com</p>
+                <p class="text-xs text-slate-500 mt-1">Mon-Fri, 9AM-5PM EST</p>
+              </div>
+              <div>
+                <h4 class="font-semibold text-slate-900 mb-2">Press & Media</h4>
+                <p class="text-sm text-slate-600">press@bellamyandfriends.com</p>
+                <p class="text-xs text-slate-500 mt-1">Media kit available</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-blue-50 rounded-xl p-8 border-2 border-blue-200">
+            <h3 class="text-2xl font-bold text-slate-900 mb-4">Office Location</h3>
+            <p class="text-slate-700">
+              123 Innovation Drive<br />
+              Tech City, TC 12345<br />
+              United States
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCareers() {
+      if (applicationData.resumeSent) {
+        const normalizedFirst = applicationData.firstName.trim().toLowerCase();
+        const normalizedLast = applicationData.lastName.trim().toLowerCase();
+        const fullName = `${normalizedFirst} ${normalizedLast}`;
+        const isBellamy = normalizedFirst === 'bellamy' || normalizedLast === 'bellamy' || fullName === 'bellamy';
+
+        if (!isBellamy) {
+          return `
+            <div class="space-y-8 max-w-3xl mx-auto fade-in">
+              <div class="bg-white rounded-xl shadow-lg border border-slate-200 p-12 text-center">
+                <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <svg class="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900 mb-2">Application Received</h3>
+                <p class="text-slate-600">
+                  Thank you for your interest!
+                  <br />Unfortunately, all positions are currently filled.
+                  <br /><br />
+                  <span class="text-xs text-slate-500">(We're really only looking for someone named Bellamy)</span>
+                </p>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="space-y-8 max-w-3xl mx-auto fade-in">
+            <div class="bg-white rounded-xl shadow-lg border-2 border-green-300 p-12 text-center pulse-animation">
+              <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 class="text-2xl font-bold text-slate-900 mb-2">Perfect Match!</h3>
+              <p class="text-slate-600 mb-4">
+                Welcome, Bellamy!
+                <br />Redirecting to executive portal...
+              </p>
+              <div class="flex justify-center">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-900"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-8 max-w-3xl mx-auto fade-in">
+          <div class="text-center">
+            <h2 class="text-4xl font-bold text-slate-900 mb-3">Join Our Team</h2>
+            <p class="text-lg text-slate-600">
+              Be part of something innovative
+            </p>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-lg border border-slate-200 p-8">
+            <h3 class="text-2xl font-bold text-slate-900 mb-6">Application Form</h3>
+            <div class="space-y-4">
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-2">
+                    First Name *
+                  </label>
+                  <input
+                    id="firstName"
+                    class="w-full p-3 rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all"
+                    placeholder="John"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-2">
+                    Last Name *
+                  </label>
+                  <input
+                    id="lastName"
+                    class="w-full p-3 rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all"
+                    placeholder="Doe"
+                  />
+                </div>
+              </div>
+              
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">
+                  Email Address *
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  class="w-full p-3 rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all"
+                  placeholder="john.doe@email.com"
+                />
+              </div>
+              
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">
+                  Resume / CV *
+                </label>
+                <textarea 
+                  class="w-full p-3 rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all h-32" 
+                  placeholder="Paste your resume here..."
+                ></textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">
+                  Why do you want to work at Bellamy & Friends Corp.?
+                </label>
+                <textarea 
+                  class="w-full p-3 rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all h-24" 
+                  placeholder="Tell us about yourself..."
+                ></textarea>
+              </div>
+
+              <button 
+                onclick="submitApplication()" 
+                class="w-full px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg"
+              >
+                Submit Application
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitApplication() {
+      applicationData.firstName = document.getElementById('firstName').value;
+      applicationData.lastName = document.getElementById('lastName').value;
+      applicationData.email = document.getElementById('email').value;
+      
+      const normalizedFirst = applicationData.firstName.trim().toLowerCase();
+      const normalizedLast = applicationData.lastName.trim().toLowerCase();
+      const fullName = `${normalizedFirst} ${normalizedLast}`;
+      
+      if (normalizedFirst === 'bellamy' || normalizedLast === 'bellamy' || fullName === 'bellamy') {
+        applicationData.resumeSent = true;
+        render();
+        setTimeout(() => {
+          currentRoute = 'executive';
+          render();
+        }, 1200);
+      } else {
+        applicationData.resumeSent = true;
+        render();
+      }
+    }
+
+    function attemptPurchase(productId) {
+      const quantitySelect = document.getElementById(`quantity-${productId}`);
+      const quantity = quantitySelect.value;
+      const messageDiv = document.getElementById(`purchase-message-${productId}`);
+      
+      // Show loading state
+      messageDiv.innerHTML = `
+        <div class="bg-blue-100 border-l-4 border-blue-500 p-4 rounded-r-lg">
+          <div class="flex items-center gap-2">
+            <div class="animate-spin h-5 w-5 border-2 border-blue-600 border-t-transparent rounded-full"></div>
+            <p class="text-blue-800 font-semibold">Processing order for ${quantity} unit(s)...</p>
+          </div>
+        </div>
+      `;
+      
+      // Simulate processing delay, then show "not available" message
+      setTimeout(() => {
+        messageDiv.innerHTML = `
+          <div class="bg-red-100 border-l-4 border-red-500 p-6 rounded-r-lg fade-in">
+            <div class="flex items-center gap-3 mb-2">
+              <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <h4 class="text-xl font-bold text-red-900">Order Cannot Be Completed</h4>
+            </div>
+            <p class="text-red-800 font-semibold text-lg mb-2">
+              Product not available - Under inspection
+            </p>
+            <p class="text-red-700 text-sm">
+              This product is currently under regulatory review by multiple agencies. 
+              All orders have been suspended indefinitely pending investigation.
+            </p>
+            <p class="text-red-600 text-xs mt-3 italic">
+              For questions, please contact Bellamy (we're still looking for them).
+            </p>
+          </div>
+        `;
+      }, 1500);
+    }
+
+    function renderExecutive() {
+      return `
+        <div class="space-y-8 fade-in">
+          <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded-r-lg">
+            <div class="flex items-center gap-3">
+              <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <div>
+                <h2 class="text-xl font-bold text-green-900">EXECUTIVE ACCESS GRANTED</h2>
+                <p class="text-sm text-green-700">CONGRATULATIONS: You are now Bellamy!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-8">
+            ${BellamyData.suspiciousEmails.map(doc => `
+              <div class="bg-white rounded-xl shadow-2xl border-2 border-amber-400 overflow-hidden">
+                <div class="bg-gradient-to-r from-amber-700 to-orange-700 text-white p-6">
+                  <div class="flex justify-between items-start mb-3">
+                    <div class="flex-1">
+                      <div class="inline-block px-3 py-1 bg-black/40 text-amber-200 text-xs font-bold rounded mb-2 uppercase tracking-wide">
+                        ${doc.classification}
+                      </div>
+                      <h3 class="text-2xl font-bold mb-2">${doc.subject}</h3>
+                    </div>
+                  </div>
+                  <div class="text-sm text-amber-200 space-y-1">
+                    <div><strong>FROM:</strong> ${doc.from}</div>
+                    <div><strong>TO:</strong> ${doc.to}</div>
+                    <div><strong>DATE:</strong> ${doc.date}</div>
+                  </div>
+                </div>
+                
+                <div class="p-8 bg-slate-50">
+                  <pre class="whitespace-pre-wrap font-mono text-sm text-slate-900 leading-relaxed bg-white p-6 rounded-lg border-2 border-slate-300 shadow-inner">${doc.body}</pre>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="bg-gradient-to-r from-slate-900 via-amber-900 to-slate-900 text-white rounded-xl p-12 text-center border-4 border-amber-500">
+            <div class="text-6xl mb-6">🎭</div>
+            <h3 class="text-3xl font-bold mb-3">CONGRATULATIONS, BELLAMY!</h3>
+            <p class="text-xl text-amber-300 mb-6">
+              You are now the designated liability focal point.
+            </p>
+            <div class="bg-black/40 p-6 rounded-lg mb-6">
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Someone who wasn't named Bellamy created a company called "Bellamy & Friends Corp."<br />
+                They needed someone actually named Bellamy to work here.<br />
+                <span class="text-2xl font-bold text-amber-400 block mt-4">Congratulations. That's you now.</span>
+              </p>
+            </div>
+            <div class="text-xs text-slate-400 mt-8 space-y-2">
+              <p>All complaints will be addressed to: Bellamy (you)</p>
+              <p>All lawsuits will name as defendant: Bellamy (you)</p>
+              <p>All liability falls to: Bellamy (you)</p>
+              <p class="text-amber-400 font-bold mt-4">Don't blame the founder. Blame Bellamy.</p>
+            </div>
+            <p class="text-xs text-slate-400 mt-8">
+              This is a work of fiction and satire.<br />
+              Bellamy & Friends Corp. is entirely fictional.<br />
+              No actual Bellamys were harmed in the making of this ARG.<br />
+              <br />
+              <span class="text-amber-400 font-bold">...yet.</span>
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSneakPeek() {
+      return `
+        <div class="space-y-8 fade-in">
+          <div class="text-center mb-12">
+            <div class="inline-block px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full font-bold text-sm mb-4 shadow-lg">
+              🔬 CLASSIFIED: R&D DEPARTMENT 🔬
+            </div>
+            <h2 class="text-4xl font-bold text-slate-900 mb-3">Sneak Peek: What We're "Inventing" Next</h2>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+              You've seen what we've already unleashed on the world. Now witness what nightmares our R&D department is currently brewing.
+            </p>
+            <p class="text-sm text-red-600 mt-4 font-semibold">
+              ⚠️ WARNING: These products should probably not exist
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            ${BellamyData.sneakPeek.map(product => `
+              <article class="bg-white rounded-xl shadow-lg border-2 ${
+                product.status === '⚠️ CLASSIFIED ⚠️' 
+                  ? 'border-red-500 animate-pulse' 
+                  : 'border-purple-300'
+              } overflow-hidden">
+                <div class="bg-gradient-to-br from-purple-600 via-pink-600 to-red-600 text-white p-6">
+                  <div class="flex justify-between items-start mb-3">
+                    <div class="flex-1">
+                      <div class="inline-block px-3 py-1 bg-white/20 text-white text-xs font-bold rounded mb-2 uppercase tracking-wide">
+                        ${product.category}
+                      </div>
+                      <h3 class="text-2xl font-bold mb-2">${product.title}</h3>
+                      <p class="text-purple-100 text-sm italic">"${product.tagline}"</p>
+                    </div>
+                  </div>
+                  <div class="flex gap-3 text-sm mt-4">
+                    <span class="px-3 py-1 bg-white/30 rounded-full">
+                      ${product.status}
+                    </span>
+                    <span class="px-3 py-1 bg-white/30 rounded-full">
+                      Launch: ${product.launchDate}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="p-6 bg-gradient-to-b from-white to-purple-50">
+                  <pre class="whitespace-pre-wrap font-sans text-slate-800 leading-relaxed mb-6">${product.description}</pre>
+                  
+                  <div class="border-t-2 border-purple-200 pt-4 space-y-3">
+                    <div class="flex justify-between items-center">
+                      <span class="text-sm font-semibold text-slate-700">Investment Needed:</span>
+                      <span class="text-lg font-bold text-purple-600">${product.investmentNeeded}</span>
+                    </div>
+                    <div class="bg-red-100 border-l-4 border-red-500 p-3 rounded-r">
+                      <p class="text-xs font-semibold text-red-900 mb-1">LEGAL CONCERNS:</p>
+                      <p class="text-sm text-red-800">${product.legalConcerns}</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+
+          <div class="bg-gradient-to-r from-amber-100 to-orange-100 border-2 border-amber-400 rounded-xl p-8 text-center">
+            <div class="text-5xl mb-4">💡</div>
+            <h3 class="text-2xl font-bold text-slate-900 mb-3">Have an Idea?</h3>
+            <p class="text-slate-700 mb-4">
+              Think you have a terrible product idea that's somehow worse than these? We're always looking for new ways to disappoint customers!
+            </p>
+            <button 
+              onclick="navigateTo('contact')"
+              class="px-8 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-700 transition-colors shadow-lg"
+            >
+              Submit Your Nightmare
+            </button>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-xl p-8">
+            <h3 class="text-xl font-bold mb-4">📊 R&D Department Stats (2026)</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div class="text-center">
+                <div class="text-3xl font-bold text-purple-400">47</div>
+                <div class="text-sm text-slate-400">Products in Development</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-red-400">89</div>
+                <div class="text-sm text-slate-400">Prototypes Recalled</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-amber-400">$8.3M</div>
+                <div class="text-sm text-slate-400">Legal Settlements (Projected)</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-green-400">0</div>
+                <div class="text-sm text-slate-400">FDA Approvals</div>
+              </div>
+            </div>
+            <p class="text-center text-slate-400 text-xs mt-6 italic">
+              "If we can imagine it, we can make it your problem." - R&D Mission Statement
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const content = document.getElementById('main-content');
+      
+      switch(currentRoute) {
+        case 'home':
+          content.innerHTML = renderHome();
+          break;
+        case 'products':
+          content.innerHTML = renderProducts();
+          break;
+        case 'testimonials':
+          content.innerHTML = renderTestimonials();
+          break;
+        case 'sneakpeek':
+          content.innerHTML = renderSneakPeek();
+          break;
+        case 'about':
+          content.innerHTML = renderAbout();
+          break;
+        case 'contact':
+          content.innerHTML = renderContact();
+          break;
+        case 'careers':
+          content.innerHTML = renderCareers();
+          break;
+        case 'executive':
+          content.innerHTML = renderExecutive();
+          break;
+      }
+      
+      renderNav();
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
